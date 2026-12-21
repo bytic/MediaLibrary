@@ -13,3 +13,46 @@
 
 # Inspiration
 https://github.com/spatie/laravel-medialibrary
+
+## Eager loading media
+
+For pages displaying media for multiple records, register the media relations on
+the records' manager using `HasMediaRecordsTrait` and call `initRelationsMedia()`
+from its `initRelations()` method:
+
+```php
+use ByTIC\MediaLibrary\HasMedia\HasMediaRecordsTrait;
+use Nip\Records\RecordManager;
+
+class Articles extends RecordManager
+{
+    use HasMediaRecordsTrait;
+
+    protected function initRelations()
+    {
+        parent::initRelations();
+        $this->initRelationsMedia();
+    }
+}
+```
+
+Then eager load a collection of records from that manager before accessing media:
+
+```php
+use ByTIC\MediaLibrary\Loaders\MediaEagerLoader;
+
+$articles = $articlesManager->findByParams($params);
+MediaEagerLoader::load($articles);
+
+foreach ($articles as $article) {
+    $image = $article->getImage();
+}
+```
+
+For a non-empty collection of persisted records, this loads all media properties
+and media records in two queries and reuses the owners for default-image lookup.
+It loads every media collection for those owners, so paginate large result sets.
+Call it before accessing media; it refreshes the ORM relations but does not
+refresh media collections already loaded in memory. Collections not yet imported
+into the database still use the filesystem fallback and may perform writes.
+Load separate collections for different owner managers.
