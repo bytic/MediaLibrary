@@ -57,6 +57,16 @@ class MediaRecords extends RecordManager
                 ['path=?', $media->getPath()]
             ]
         ]);
+
+        if ($model->hasRelation('Media') && $model->getRelation('Media')->isPopulated()) {
+            $records = $model->getRelation('Media')->getResults();
+            foreach ($records as $key => $record) {
+                if ($record->collection_name == $media->getCollection()->getName()
+                    && $record->path == $media->getPath()) {
+                    $records->unset($key);
+                }
+            }
+        }
     }
 
     /**
@@ -71,7 +81,10 @@ class MediaRecords extends RecordManager
         $record->populateFromFile($file);
         $record->populateFromModel($model);
         $record->populateFromCollection($collection);
-        $record->insert();
+        $inserted = $record->insert();
+        if ($inserted !== false && $model->hasRelation('Media') && $model->getRelation('Media')->isPopulated()) {
+            $model->getRelation('Media')->getResults()->add($record);
+        }
         return $record;
     }
 
