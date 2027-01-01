@@ -36,12 +36,23 @@ class PackageConfig extends \ByTIC\PackageBase\Utility\PackageConfig
     }
 
     /**
+     * @return string|null the connection of the media tables, null for the default one of the application
+     */
+    public static function databaseConnection(): ?string
+    {
+        return static::instance()->get('database.connection') ?: null;
+    }
+
+    /**
      * @return mixed|Config|string|null
      * @throws Exception
      */
     public static function mediaModels(string $type, $default = null)
     {
-        return static::instance()->get('media_models.' . $type, $default);
+        $config = static::instance();
+
+        // media_models is the key from before 1.0
+        return $config->get('models.' . $type) ?: $config->get('media_models.' . $type, $default);
     }
 
     /**

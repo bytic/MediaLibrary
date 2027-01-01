@@ -4,6 +4,7 @@ namespace ByTIC\MediaLibrary\Models\MediaProperties;
 
 use ByTIC\MediaLibrary\Collections\Collection;
 use ByTIC\MediaLibrary\HasMedia\Traits\HasMediaPropertiesTrait;
+use ByTIC\MediaLibrary\Models\Traits\HasDatabaseConnectionTrait;
 use Nip\Records\AbstractModels\Record;
 use Nip\Records\RecordManager;
 
@@ -15,6 +16,8 @@ use Nip\Records\RecordManager;
  */
 class MediaProperties extends RecordManager
 {
+    use HasDatabaseConnectionTrait;
+
     /**
      * @deprecated use initRelationsMedia
      */

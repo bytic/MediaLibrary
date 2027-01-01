@@ -11,9 +11,16 @@ return [
     /*
      * The fully qualified class names of the media models.
      */
-    'media_models' => [
+    'models' => [
         'records' => ByTIC\MediaLibrary\Models\MediaRecords\MediaRecords::class,
         'properties' => ByTIC\MediaLibrary\Models\MediaProperties\MediaProperties::class,
+    ],
+
+    /*
+     * The connection of the media tables, from config/database.php. Without it, the default one is used.
+     */
+    'database' => [
+        'connection' => null,
     ],
 
     /*

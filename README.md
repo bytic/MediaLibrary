@@ -14,6 +14,14 @@
 # Inspiration
 https://github.com/spatie/laravel-medialibrary
 
+## Configuration
+
+Set these in `config/media-library.php` of the application:
+
+- `models.records` and `models.properties`: the record managers of the media. Before 1.0 the key was `media_models`.
+- `database.connection`: the connection of the `media-records` and `media-properties` tables, if it is not the default one of
+  the application. The migrations of the package still run on the default connection.
+
 ## Eager loading media
 
 For pages displaying media for multiple records, register the media relations on
